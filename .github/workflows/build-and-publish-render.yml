@@ -22,17 +22,17 @@ jobs:
       - name: Check out this repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 26.15.1
-          cache: pnpm
-
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 12.29.0
           run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.15.1
+          cache: pnpm
 
       - name: Install repository dependencies
         run: pnpm install --frozen-lockfile
